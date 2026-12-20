@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akun | SafeCheck</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-nav="app" data-active="akun">
+<main class="wrap narrow">
+<h1>Akun</h1>
+<div class="cd c" style="align-items:center;gap:8px;padding:28px 20px"><div class="av" style="width:72px;height:72px;font-size:30px" data-user="initial">A</div><p style="font-size:20px;font-weight:700" data-user="name">Aisyah</p><p class="t" data-user="email">aisyah@students.uii.ac.id</p></div>
+<section class="cd"><h3>Keamanan</h3><details><summary>Ubah kata sandi</summary><form class="pwf" id="pwform"><label>Kata sandi saat ini<input type="password" autocomplete="current-password" required></label><label>Kata sandi baru<input type="password" data-pw autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required></label><label>Ulangi kata sandi baru<input type="password" data-pw2 autocomplete="new-password" minlength="8" required></label><button class="btn" style="align-self:flex-start">Simpan kata sandi</button><p class="t" id="pwmsg" role="status"></p></form></details></section>
+<section class="cd"><h3>Data dan privasi</h3><p class="t">Riwayat skriningmu hanya dapat dilihat olehmu. Kamu bisa menghapusnya kapan saja.</p><a href="privasi.html">Baca kebijakan privasi</a><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn o" id="delhist">Hapus riwayat skrining</button><button class="btn o" id="delacc" style="color:#B3264E;border-color:#B3264E">Hapus akun</button></div><p class="t" id="dmsg" role="status"></p></section>
+<a class="btn o" href="index.html">Keluar</a>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
