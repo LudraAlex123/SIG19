@@ -1,0 +1,47 @@
+services:
+  # 1. Kontainer Web Server (PHP + Apache)
+  web:
+    build: .
+    container_name: pabw-webserver
+    ports:
+      - "8080:80"
+    volumes:
+      # Bind mount: perubahan kode di folder ./src langsung berubah di web server
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  # 2. Kontainer Basis Data (MySQL)
+  db:
+    image: mysql:8.0
+    container_name: pabw-database
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: db_pabw
+      MYSQL_USER: user_pabw
+      MYSQL_PASSWORD: userpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      # Named volume: data database tidak hilang meski kontainer dihapus/restart
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+
+  # 3. Kontainer phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: pabw-phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: rootpassword
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+# Mendefinisikan Docker Volume bernama db_data
+volumes:
+  db_data:
